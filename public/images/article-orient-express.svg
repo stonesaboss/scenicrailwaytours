@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e2a22"/>
+      <stop offset="1" stop-color="#1c4a3e"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#night)"/>
+  <g fill="#e3c47c">
+    <circle cx="80" cy="50" r="2"/><circle cx="180" cy="34" r="1.6"/><circle cx="260" cy="70" r="2"/>
+    <circle cx="360" cy="40" r="1.6"/><circle cx="450" cy="66" r="2"/><circle cx="540" cy="36" r="1.6"/>
+    <circle cx="600" cy="80" r="2"/><circle cx="120" cy="100" r="1.4"/><circle cx="330" cy="106" r="1.4"/><circle cx="500" cy="112" r="1.4"/>
+  </g>
+  <circle cx="530" cy="80" r="34" fill="#f4eee0" opacity="0.92"/>
+  <circle cx="518" cy="72" r="30" fill="#0e2a22" opacity="0.55"/>
+  <path d="M0 250 Q160 216 320 244 T640 238 L640 360 L0 360 Z" fill="#143830"/>
+  <rect x="70" y="286" width="500" height="7" rx="3" fill="#0e2a22"/>
+  <g>
+    <rect x="110" y="256" width="110" height="32" rx="5" fill="#1d2e50"/>
+    <rect x="228" y="256" width="110" height="32" rx="5" fill="#1d2e50"/>
+    <rect x="346" y="256" width="110" height="32" rx="5" fill="#1d2e50"/>
+    <rect x="464" y="254" width="42" height="34" rx="6" fill="#1d2e50"/>
+    <rect x="110" y="252" width="396" height="5" rx="2" fill="#d4ad57"/>
+  </g>
+  <g fill="#e3c47c">
+    <rect x="120" y="264" width="15" height="11" rx="2"/><rect x="144" y="264" width="15" height="11" rx="2"/><rect x="168" y="264" width="15" height="11" rx="2"/><rect x="192" y="264" width="15" height="11" rx="2"/>
+    <rect x="238" y="264" width="15" height="11" rx="2"/><rect x="262" y="264" width="15" height="11" rx="2"/><rect x="286" y="264" width="15" height="11" rx="2"/><rect x="310" y="264" width="15" height="11" rx="2"/>
+    <rect x="356" y="264" width="15" height="11" rx="2"/><rect x="380" y="264" width="15" height="11" rx="2"/><rect x="404" y="264" width="15" height="11" rx="2"/><rect x="428" y="264" width="15" height="11" rx="2"/>
+    <rect x="472" y="262" width="17" height="12" rx="2"/>
+  </g>
+  <text x="320" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#d4ad57" letter-spacing="6">ORIENT EXPRESS</text>
+</svg>

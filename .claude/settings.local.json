@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "Read(//c/Users/Kawi2/scoop/**)",
+      "Read(//c/Users/Kawi2/AppData/Roaming/**)",
+      "PowerShell(winget install OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements --silent)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\('Path','Machine'\\) + ';' + [System.Environment]::GetEnvironmentVariable\\('Path','User'\\); node --version; npm --version)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\('Path','Machine'\\) + ';' + [System.Environment]::GetEnvironmentVariable\\('Path','User'\\); ffmpeg -version 2>$null | Select-Object -First 1; gh auth status 2>$null)",
+      "PowerShell(winget install Gyan.FFmpeg --accept-source-agreements --accept-package-agreements --silent)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\('Path','Machine'\\) + ';' + [System.Environment]::GetEnvironmentVariable\\('Path','User'\\); Set-Location \"C:\\\\Users\\\\Kawi2\\\\Scenic Railyway Tours\"; npm install --no-fund --no-audit 2>$null | Select-Object -Last 3)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\('Path','Machine'\\) + ';' + [System.Environment]::GetEnvironmentVariable\\('Path','User'\\); ffprobe -v error -select_streams v:0 -show_entries stream=width,height,duration,bit_rate,codec_name -of default=noprint_wrappers=1 \"C:\\\\Users\\\\Kawi2\\\\Downloads\\\\1.1-invideo-seedance_2_0.mp4\")",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\('Path','Machine'\\) + ';' + [System.Environment]::GetEnvironmentVariable\\('Path','User'\\); New-Item -ItemType Directory -Force \"C:\\\\Users\\\\Kawi2\\\\Scenic Railyway Tours\\\\public\\\\videos\" | Out-Null; New-Item -ItemType Directory -Force \"C:\\\\Users\\\\Kawi2\\\\Scenic Railyway Tours\\\\public\\\\images\" | Out-Null; ffmpeg -y -i \"C:\\\\Users\\\\Kawi2\\\\Downloads\\\\1.1-invideo-seedance_2_0.mp4\" -vf \"scale=1600:-2\" -c:v libx264 -crf 28 -preset slow -profile:v high -pix_fmt yuv420p -movflags +faststart -an \"C:\\\\Users\\\\Kawi2\\\\Scenic Railyway Tours\\\\public\\\\videos\\\\hero.mp4\" -loglevel error; ffmpeg -y -ss 1.5 -i \"C:\\\\Users\\\\Kawi2\\\\Scenic Railyway Tours\\\\public\\\\videos\\\\hero.mp4\" -frames:v 1 -q:v 4 \"C:\\\\Users\\\\Kawi2\\\\Scenic Railyway Tours\\\\public\\\\images\\\\hero-poster.jpg\" -loglevel error; Get-ChildItem \"C:\\\\Users\\\\Kawi2\\\\Scenic Railyway Tours\\\\public\\\\videos\",\"C:\\\\Users\\\\Kawi2\\\\Scenic Railyway Tours\\\\public\\\\images\" | Select-Object Name, Length)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\('Path','Machine'\\) + ';' + [System.Environment]::GetEnvironmentVariable\\('Path','User'\\); Set-Location \"C:\\\\Users\\\\Kawi2\\\\Scenic Railyway Tours\"; npm run build 2>&1 | Select-Object -Last 40)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\('Path','Machine'\\) + ';' + [System.Environment]::GetEnvironmentVariable\\('Path','User'\\); Set-Location \"C:\\\\Users\\\\Kawi2\\\\Scenic Railyway Tours\"; npm run build 2>&1 | Select-Object -Last 3)"
+    ]
+  }
+}

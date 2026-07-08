@@ -1,0 +1,41 @@
+---
+/**
+ * "Check prices" affiliate CTA. Drop it anywhere in an article:
+ *
+ *   import CheckPrices from '../../components/CheckPrices.astro';
+ *   <CheckPrices
+ *     href="https://your-affiliate-link.example.com"
+ *     product="Rocky Mountaineer, 2-day First Passage to the West"
+ *   />
+ *
+ * All props optional except href.
+ */
+interface Props {
+  href: string;
+  product?: string;
+  heading?: string;
+  label?: string;
+  note?: string;
+}
+
+const {
+  href,
+  product,
+  heading = 'Ready to see current fares?',
+  label = 'Check Prices & Availability',
+  note = product
+    ? `Compare dates and cabin classes for the ${product}.`
+    : 'Compare dates, seating classes and seasonal offers.',
+} = Astro.props;
+---
+
+<aside class="check-prices">
+  <p class="check-prices-heading">{heading}</p>
+  <p class="check-prices-note">{note}</p>
+  <a class="btn btn-gold" href={href} target="_blank" rel="sponsored nofollow noopener">
+    {label} &rarr;
+  </a>
+  <span class="check-prices-fineprint">
+    Opens our partner’s booking site in a new tab. We may earn a commission at no extra cost to you.
+  </span>
+</aside>

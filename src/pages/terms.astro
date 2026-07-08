@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+
+<Base title={`Terms of Use | ${SITE.name}`} description="The terms governing your use of Scenic Railway Tours.">
+  <div class="hub-banner">
+    <div class="container-narrow">
+      <span class="kicker" style="color:var(--gold-300);">Legal</span>
+      <h1>Terms of Use</h1>
+    </div>
+  </div>
+
+  <div class="container-narrow prose">
+    <p><em>Last updated: July 8, 2026</em></p>
+
+    <h2>Acceptance of terms</h2>
+    <p>
+      By using {SITE.name}, you agree to these terms. If you don’t agree, please don’t use the site.
+    </p>
+
+    <h2>Content is informational only</h2>
+    <p>
+      Our guides reflect careful research at the time of writing, but timetables, fares, routes and onboard services
+      change constantly. Always confirm details with the operator before booking or travelling. We are a publisher,
+      not a travel agency: we don’t sell tickets, and any booking you make is a contract between you and the operator
+      or booking platform.
+    </p>
+
+    <h2>Affiliate relationships</h2>
+    <p>
+      Some links on this site are affiliate links, described in full in our
+      <a href="/affiliate-disclosure/">affiliate disclosure</a>.
+    </p>
+
+    <h2>Intellectual property</h2>
+    <p>
+      All original content on this site is © {SITE.name}. You may share short excerpts with a link back to the source;
+      republishing full articles without permission is not allowed.
+    </p>
+
+    <h2>Limitation of liability</h2>
+    <p>
+      To the fullest extent permitted by law, {SITE.name} is not liable for any loss arising from your use of the site
+      or reliance on its content, including changes to schedules, fares or services made by third-party operators.
+    </p>
+
+    <h2>Changes to these terms</h2>
+    <p>
+      We may update these terms from time to time. The date at the top of this page shows when they last changed.
+    </p>
+
+    <h2>Contact</h2>
+    <p>Questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  </div>
+</Base>

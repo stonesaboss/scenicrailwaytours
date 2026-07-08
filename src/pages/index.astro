@@ -1,0 +1,143 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EmailCapture from '../components/EmailCapture.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { SITE, CATEGORIES } from '../config';
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const featured = articles.slice(0, 6);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: SITE.url,
+    description: SITE.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    logo: new URL('/favicon.svg', SITE.url).href,
+    email: SITE.email,
+  },
+];
+---
+
+<Base schema={schema} preloadHeroPoster>
+  <!-- ── Hero with background video ── -->
+  <section class="hero">
+    <video
+      class="hero-media"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster="/images/hero-poster.jpg"
+      aria-hidden="true"
+    >
+      <source src="/videos/hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero-content">
+        <h1>The World’s Most Beautiful Train Journeys</h1>
+        <p>
+          Honest, in-depth guides to scenic rail travel — which side of the train to sit on, when to go, and how to
+          book the journey of a lifetime.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="/luxury-trains/">Explore Luxury Trains</a>
+          <a class="btn btn-outline-light" href="/europe/">European Routes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Above-the-fold email capture ── -->
+  <section class="section" style="padding-block: 2.5rem;">
+    <div class="container-narrow">
+      <EmailCapture
+        variant="hero"
+        formKey="homepage"
+        heading="Planning a rail journey?"
+        text="Join our free newsletter for route guides, seat-booking secrets and fare alerts — written for travellers who’d rather watch the scenery than the road."
+      />
+    </div>
+  </section>
+
+  <!-- ── Category hubs ── -->
+  <section class="section section-cream">
+    <div class="container">
+      <span class="kicker">Start exploring</span>
+      <h2>Where will the rails take you?</h2>
+      <div class="card-grid" style="margin-top:2rem;">
+        {
+          CATEGORIES.map((c) => (
+            <article class="card">
+              <img
+                class="card-image"
+                src={`/images/category-${c.slug}.svg`}
+                alt=""
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="card-body">
+                <p class="card-category">{c.tagline}</p>
+                <h3 class="card-title">
+                  <a href={`/${c.slug}/`}>{c.name}</a>
+                </h3>
+                <p class="card-excerpt">{c.description}</p>
+                <a class="btn btn-green" href={`/${c.slug}/`} style="align-self:flex-start;">
+                  View {c.name} guides
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Latest guides ── -->
+  <section class="section">
+    <div class="container">
+      <span class="kicker">Fresh from the observation car</span>
+      <h2>Latest journey guides</h2>
+      <div class="card-grid" style="margin-top:2rem;">
+        {featured.map((article) => <ArticleCard article={article} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Trust band ── -->
+  <section class="section section-green">
+    <div class="container-narrow" style="text-align:center;">
+      <span class="kicker">Why trust us</span>
+      <h2>Real research, plain advice</h2>
+      <p style="font-size:1.15rem; color:var(--cream-100);">
+        We spend our time studying timetables, seating charts and traveller reviews so you don’t have to. Every guide
+        tells you the best season, the best side of the train, and what the fare really includes — before you spend a
+        penny.
+      </p>
+      <a class="btn btn-gold" href="/about/">About Scenic Railway Tours</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Respect users who prefer reduced motion: show the poster instead of video.
+  const video = document.querySelector<HTMLVideoElement>('.hero-media');
+  if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.removeAttribute('autoplay');
+    video.pause();
+  }
+</script>

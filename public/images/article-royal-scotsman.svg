@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img">
+  <defs>
+    <linearGradient id="highland" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8dfc9"/>
+      <stop offset="1" stop-color="#cbbfa4"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#highland)"/>
+  <path d="M0 210 Q120 120 260 190 T640 160 L640 360 L0 360 Z" fill="#6b5a7a"/>
+  <path d="M0 250 Q180 190 360 240 T640 230 L640 360 L0 360 Z" fill="#27604f"/>
+  <path d="M0 290 Q200 250 420 282 T640 276 L640 360 L0 360 Z" fill="#1c4a3e"/>
+  <ellipse cx="120" cy="330" rx="150" ry="26" fill="#4f7d9e" opacity="0.7"/>
+  <rect x="150" y="296" width="420" height="7" rx="3" fill="#0e2a22"/>
+  <g fill="#5c2321">
+    <rect x="190" y="270" width="86" height="28" rx="4"/>
+    <rect x="284" y="270" width="86" height="28" rx="4"/>
+    <rect x="378" y="270" width="86" height="28" rx="4"/>
+    <rect x="472" y="268" width="40" height="30" rx="5"/>
+  </g>
+  <rect x="190" y="266" width="322" height="5" rx="2" fill="#d4ad57"/>
+  <g fill="#e3c47c">
+    <rect x="200" y="277" width="14" height="10" rx="2"/><rect x="222" y="277" width="14" height="10" rx="2"/><rect x="244" y="277" width="14" height="10" rx="2"/>
+    <rect x="294" y="277" width="14" height="10" rx="2"/><rect x="316" y="277" width="14" height="10" rx="2"/><rect x="338" y="277" width="14" height="10" rx="2"/>
+    <rect x="388" y="277" width="14" height="10" rx="2"/><rect x="410" y="277" width="14" height="10" rx="2"/><rect x="432" y="277" width="14" height="10" rx="2"/>
+    <rect x="480" y="275" width="16" height="11" rx="2"/>
+  </g>
+</svg>

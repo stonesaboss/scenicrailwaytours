@@ -1,0 +1,101 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import Base from './Base.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import { SITE, getCategory } from '../config';
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+  headings: MarkdownHeading[];
+}
+
+const { article, headings } = Astro.props;
+const { title, description, category, heroImage, heroAlt, date, updatedDate, author } = article.data;
+
+const categoryInfo = getCategory(category);
+const canonical = new URL(`/${category}/${article.id}/`, SITE.url).href;
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+// Social platforms can't render SVG previews, so fall back to the site image.
+const ogImage = heroImage.endsWith('.svg') ? '/images/hero-poster.jpg' : heroImage;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    image: [new URL(ogImage, SITE.url).href],
+    datePublished: date.toISOString(),
+    dateModified: (updatedDate ?? date).toISOString(),
+    author: { '@type': 'Organization', name: author, url: SITE.url },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.name,
+      url: SITE.url,
+      logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', SITE.url).href },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: categoryInfo?.name ?? category,
+        item: new URL(`/${category}/`, SITE.url).href,
+      },
+      { '@type': 'ListItem', position: 3, name: title, item: canonical },
+    ],
+  },
+];
+---
+
+<Base title={`${title} | ${SITE.name}`} description={description} ogImage={ogImage} ogType="article" schema={schema}>
+  <div class="article-hero">
+    <div class="container-narrow article-hero-inner">
+      <span class="kicker" style="color:var(--gold-300);">
+        <a href={`/${category}/`} style="color:inherit;text-decoration:none;">{categoryInfo?.name ?? category}</a>
+      </span>
+      <h1>{title}</h1>
+      <div class="article-meta">
+        <span>By <strong>{author}</strong></span>
+        <span>
+          {updatedDate ? (
+            <>Updated <time datetime={updatedDate.toISOString()}>{fmt(updatedDate)}</time></>
+          ) : (
+            <>Published <time datetime={date.toISOString()}>{fmt(date)}</time></>
+          )}
+        </span>
+      </div>
+    </div>
+    <div class="container-narrow">
+      <img
+        class="article-hero-image"
+        src={heroImage}
+        alt={heroAlt || ''}
+        width="1200"
+        height="514"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+  </div>
+
+  <article class="container-narrow article-body">
+    <p class="ftc-disclosure">
+      <strong>Disclosure:</strong> This article contains affiliate links. If you book through them we may earn a
+      commission at no extra cost to you. <a href="/affiliate-disclosure/">Learn more</a>.
+    </p>
+
+    <TableOfContents headings={headings} />
+
+    <slot />
+  </article>
+</Base>

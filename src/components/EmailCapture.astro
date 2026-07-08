@@ -1,0 +1,57 @@
+---
+/**
+ * MailerLite email capture.
+ *
+ * Once you've pasted your MailerLite account ID and form IDs into
+ * src/config.ts, this component renders the real embedded form.
+ * Until then it shows a styled placeholder so the layout is complete.
+ *
+ * Usage:
+ *   <EmailCapture variant="hero"   formKey="homepage" />
+ *   <EmailCapture variant="inline" formKey="article" />
+ *   <EmailCapture variant="footer" formKey="footer" />
+ */
+import { MAILERLITE } from '../config';
+
+interface Props {
+  variant?: 'hero' | 'inline' | 'footer';
+  formKey?: keyof typeof MAILERLITE.forms;
+  heading?: string;
+  text?: string;
+}
+
+const {
+  variant = 'inline',
+  formKey = 'article',
+  heading = 'Get our free scenic rail newsletter',
+  text = 'Route guides, seat-booking tips and fare alerts for the world’s most beautiful train journeys. No spam — unsubscribe any time.',
+} = Astro.props;
+
+const formId = MAILERLITE.forms[formKey];
+const isLive = Boolean(MAILERLITE.accountId && formId);
+---
+
+<div class={`email-capture email-capture-${variant}`}>
+  <p class="email-capture-heading">{heading}</p>
+  <p class="email-capture-text">{text}</p>
+
+  {
+    isLive ? (
+      <div class="ml-embedded" data-form={formId} />
+    ) : (
+      <>
+        {/* Placeholder shown until MailerLite IDs are added in src/config.ts */}
+        <form class="placeholder-form" action="#" method="post" onsubmit="return false">
+          <label class="visually-hidden" for={`email-${variant}`}>
+            Email address
+          </label>
+          <input type="email" id={`email-${variant}`} name="email" placeholder="Your email address" autocomplete="email" required />
+          <button type="submit" class="btn btn-gold">
+            Subscribe
+          </button>
+        </form>
+      </>
+    )
+  }
+  <p class="email-capture-privacy">We respect your privacy. Read our <a href="/privacy-policy/">privacy policy</a>.</p>
+</div>

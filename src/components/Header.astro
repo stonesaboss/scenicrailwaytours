@@ -1,0 +1,55 @@
+---
+import { CATEGORIES } from '../config';
+
+const path = Astro.url.pathname;
+const links = [
+  ...CATEGORIES.map((c) => ({ href: `/${c.slug}/`, label: c.name })),
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M2 24 L11 10 L17 18 L21 13 L30 24 Z" fill="#d4ad57" />
+        <rect x="4" y="24" width="24" height="2.5" rx="1" fill="#f4eee0" />
+        <circle cx="9" cy="29" r="1.6" fill="#f4eee0" />
+        <circle cx="16" cy="29" r="1.6" fill="#f4eee0" />
+        <circle cx="23" cy="29" r="1.6" fill="#f4eee0" />
+      </svg>
+      Scenic Railway Tours
+    </a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <path d="M2 5h18M2 11h18M2 17h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={path.startsWith(link.href) ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('site-nav');
+  toggle?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(!!open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+</script>

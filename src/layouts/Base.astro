@@ -1,0 +1,109 @@
+---
+import { SITE, GA4_ID, MAILERLITE } from '../config';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  preloadHeroPoster?: boolean;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  ogImage = '/images/hero-poster.jpg',
+  ogType = 'website',
+  schema,
+  preloadHeroPoster = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const ogImageAbs = new URL(ogImage, SITE.url).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- OpenGraph -->
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageAbs} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageAbs} />
+
+    {preloadHeroPoster && <link rel="preload" as="image" href="/images/hero-poster.jpg" />}
+
+    {
+      schema && (
+        <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+      )
+    }
+
+    {/* ── Google Analytics 4 — loads only once GA4_ID is set in src/config.ts ── */}
+    {
+      GA4_ID && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} />
+          <script is:inline define:vars={{ GA4_ID }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', GA4_ID);
+          </script>
+        </>
+      )
+    }
+
+    {/* ── MailerLite universal script — loads only once accountId is set ── */}
+    {
+      MAILERLITE.accountId && (
+        <script is:inline define:vars={{ mlAccount: MAILERLITE.accountId }}>
+          (function (w, d, e, u, f, l, n) {
+            (w[f] =
+              w[f] ||
+              function () {
+                (w[f].q = w[f].q || []).push(arguments);
+              }),
+              (l = d.createElement(e)),
+              (l.async = 1),
+              (l.src = u),
+              (n = d.getElementsByTagName(e)[0]),
+              n.parentNode.insertBefore(l, n);
+          })(window, document, 'script', 'https://assets.mailerlite.com/js/universal.js', 'ml');
+          ml('account', mlAccount);
+        </script>
+      )
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

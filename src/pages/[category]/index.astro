@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { SITE, CATEGORIES } from '../../config';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { category: c.slug }, props: { category: c } }));
+}
+
+const { category } = Astro.props;
+
+const articles = (
+  await getCollection('articles', ({ data }) => data.category === category.slug && !data.draft)
+).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${category.name} Train Journeys`,
+  description: category.description,
+  url: new URL(`/${category.slug}/`, SITE.url).href,
+};
+---
+
+<Base
+  title={`${category.name} Scenic Train Journeys | ${SITE.name}`}
+  description={category.description}
+  schema={schema}
+>
+  <div class="hub-banner">
+    <div class="container">
+      <span class="kicker" style="color:var(--gold-300);">{category.tagline}</span>
+      <h1>{category.name} Train Journeys</h1>
+      <p>{category.description}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      {
+        articles.length > 0 ? (
+          <div class="card-grid">
+            {articles.map((article) => (
+              <ArticleCard article={article} />
+            ))}
+          </div>
+        ) : (
+          <p>New guides for this region are on the way — check back soon.</p>
+        )
+      }
+    </div>
+  </section>
+</Base>

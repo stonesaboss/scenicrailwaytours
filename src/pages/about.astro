@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+
+<Base
+  title={`About Us | ${SITE.name}`}
+  description="Who we are, how we research scenic train journeys, and how this site is funded."
+>
+  <div class="hub-banner">
+    <div class="container-narrow">
+      <span class="kicker" style="color:var(--gold-300);">About us</span>
+      <h1>We believe the journey is the destination</h1>
+    </div>
+  </div>
+
+  <div class="container-narrow prose">
+    <p>
+      Scenic Railway Tours exists for one kind of traveller: the person who would rather spend eight hours gliding past
+      glaciers, coastlines and mountain passes than ninety minutes in an airport security line.
+    </p>
+    <p>
+      We research and write in-depth guides to the world’s most beautiful train journeys — from Canada’s Rocky
+      Mountaineer to Switzerland’s Glacier Express to the grand luxury trains of Europe and beyond.
+    </p>
+
+    <h2>How we research our guides</h2>
+    <p>Every guide on this site is built the same way:</p>
+    <ul>
+      <li><strong>Route research</strong> — official timetables, operator seating charts and route maps.</li>
+      <li><strong>Traveller experience</strong> — hundreds of recent traveller reviews, so we can tell you what the
+        brochure won’t (which side of the train to sit on, when the dining car fills up, which season disappoints).</li>
+      <li><strong>Practical booking detail</strong> — fare classes, what’s included, and where the upgrade is worth it.</li>
+    </ul>
+
+    <h2>How this site is funded</h2>
+    <p>
+      Scenic Railway Tours is reader-supported. When you book a journey through links on our site, we may earn a
+      commission from the booking partner — at no extra cost to you. This never affects what we recommend: our guides
+      are written first, and booking links are added after. You can read the full details in our
+      <a href="/affiliate-disclosure/">affiliate disclosure</a>.
+    </p>
+
+    <h2>Get in touch</h2>
+    <p>
+      Spotted an error, or ridden one of these routes recently and want to share your experience? We’d genuinely love
+      to hear from you — visit our <a href="/contact/">contact page</a>.
+    </p>
+  </div>
+</Base>

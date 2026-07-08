@@ -1,0 +1,54 @@
+---
+import { SITE, CATEGORIES } from '../config';
+import EmailCapture from './EmailCapture.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">Scenic Railway Tours</p>
+        <p class="footer-tagline">
+          Independent guides to the world’s most beautiful train journeys — researched routes, honest seat advice and
+          practical booking tips.
+        </p>
+      </div>
+
+      <div>
+        <p class="footer-heading">Explore</p>
+        <ul class="footer-links">
+          {CATEGORIES.map((c) => (
+            <li><a href={`/${c.slug}/`}>{c.name}</a></li>
+          ))}
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <p class="footer-heading" style="margin-top:1.6rem;">Legal</p>
+        <ul class="footer-links">
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/affiliate-disclosure/">Affiliate Disclosure</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <EmailCapture
+          variant="footer"
+          formKey="footer"
+          heading="All aboard our newsletter"
+          text="One email a month with new route guides and fare tips."
+        />
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p>
+        As an affiliate, {SITE.name} may earn a commission from qualifying purchases made through links on this site,
+        at no extra cost to you. See our <a href="/affiliate-disclosure/" style="color:var(--gold-300);">affiliate disclosure</a>.
+      </p>
+      <p>&copy; {year} {SITE.name}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

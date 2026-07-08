@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+
+<Base title={`Contact Us | ${SITE.name}`} description="Get in touch with the Scenic Railway Tours team.">
+  <div class="hub-banner">
+    <div class="container-narrow">
+      <span class="kicker" style="color:var(--gold-300);">Contact</span>
+      <h1>We’d love to hear from you</h1>
+    </div>
+  </div>
+
+  <div class="container-narrow prose">
+    <p>
+      Whether you’ve spotted something out of date, want to share your own experience of a route we cover, or have a
+      partnership enquiry — drop us a line.
+    </p>
+
+    <h2>Email us</h2>
+    <p>
+      The fastest way to reach us is by email:
+      <a href={`mailto:${SITE.email}`}><strong>{SITE.email}</strong></a>
+    </p>
+    <p>We read everything and usually reply within two business days.</p>
+
+    <h2>What we can help with</h2>
+    <ul>
+      <li>Corrections and updates to our journey guides</li>
+      <li>Your first-hand trip reports (we may quote you, with permission)</li>
+      <li>Press and partnership enquiries</li>
+    </ul>
+
+    <h2>What we can’t help with</h2>
+    <p>
+      We’re an independent publisher, not a travel agency or rail operator — we can’t make, change or cancel bookings.
+      For anything about an existing reservation, please contact the operator or booking site you purchased from
+      directly.
+    </p>
+  </div>
+</Base>

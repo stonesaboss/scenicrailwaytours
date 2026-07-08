@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+
+<Base
+  title={`Affiliate Disclosure | ${SITE.name}`}
+  description="How Scenic Railway Tours earns money and how we keep our recommendations independent."
+>
+  <div class="hub-banner">
+    <div class="container-narrow">
+      <span class="kicker" style="color:var(--gold-300);">Legal</span>
+      <h1>Affiliate Disclosure</h1>
+    </div>
+  </div>
+
+  <div class="container-narrow prose">
+    <p><em>Last updated: July 8, 2026</em></p>
+
+    <p>
+      In accordance with the U.S. Federal Trade Commission’s (FTC) guidelines on endorsements and testimonials
+      (16 CFR, Part 255), we want to be completely transparent about how this website earns money.
+    </p>
+
+    <h2>The short version</h2>
+    <p>
+      Some links on {SITE.name} are <strong>affiliate links</strong>. If you click one and then make a booking or
+      purchase, we may receive a commission from the operator or booking platform.
+      <strong>This never costs you anything extra</strong> — the price you pay is the same either way.
+    </p>
+
+    <h2>How it affects our content (it doesn’t)</h2>
+    <ul>
+      <li>Our guides are researched and written before any affiliate links are added.</li>
+      <li>We recommend routes and operators based on their merits, not their commission rates.</li>
+      <li>Where a journey has real downsides — a disappointing season, an overpriced cabin class — we say so.</li>
+    </ul>
+
+    <h2>How affiliate links are marked</h2>
+    <p>
+      Every article containing affiliate links carries a disclosure notice at the top of the page, and our
+      “Check Prices” buttons state clearly that they lead to a partner’s booking site.
+    </p>
+
+    <h2>Questions</h2>
+    <p>
+      If anything here is unclear, email us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> — we’re happy to
+      explain exactly how any link on this site works.
+    </p>
+  </div>
+</Base>
