@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img">
+  <defs>
+    <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d4ad57"/>
+      <stop offset="0.55" stop-color="#e3c47c"/>
+      <stop offset="0.56" stop-color="#27604f"/>
+      <stop offset="1" stop-color="#143830"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sunset)"/>
+  <circle cx="320" cy="192" r="52" fill="#faf7ef" opacity="0.9"/>
+  <g stroke="#f4eee0" stroke-width="3" opacity="0.5">
+    <path d="M40 230 Q160 222 300 230 T620 226" fill="none"/>
+    <path d="M20 260 Q180 252 340 260 T630 256" fill="none"/>
+    <path d="M60 292 Q200 284 360 292 T640 288" fill="none"/>
+  </g>
+  <path d="M0 320 L0 250 Q90 235 180 252 L260 268 Q330 280 420 274 L640 260 L640 360 L0 360 Z" fill="#1c4a3e"/>
+  <rect x="60" y="296" width="420" height="7" rx="3" fill="#0e2a22"/>
+  <g fill="#bd9339">
+    <rect x="100" y="272" width="76" height="26" rx="4"/>
+    <rect x="184" y="272" width="76" height="26" rx="4"/>
+    <rect x="268" y="272" width="76" height="26" rx="4"/>
+    <rect x="352" y="270" width="36" height="28" rx="5"/>
+  </g>
+  <g fill="#faf7ef">
+    <rect x="108" y="278" width="13" height="9" rx="2"/><rect x="128" y="278" width="13" height="9" rx="2"/><rect x="148" y="278" width="13" height="9" rx="2"/>
+    <rect x="192" y="278" width="13" height="9" rx="2"/><rect x="212" y="278" width="13" height="9" rx="2"/><rect x="232" y="278" width="13" height="9" rx="2"/>
+    <rect x="276" y="278" width="13" height="9" rx="2"/><rect x="296" y="278" width="13" height="9" rx="2"/><rect x="316" y="278" width="13" height="9" rx="2"/>
+    <rect x="359" y="276" width="15" height="10" rx="2"/>
+  </g>
+</svg>

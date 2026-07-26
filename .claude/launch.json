@@ -4,8 +4,38 @@
     {
       "name": "astro-dev",
       "runtimeExecutable": "cmd",
-      "runtimeArgs": ["/c", "set PATH=C:\\Program Files\\nodejs;%PATH%&& npm run dev"],
-      "port": 4321
+      "runtimeArgs": ["/c", "set PATH=C:\\Program Files\\nodejs;%PATH%&& npm run dev -- --port %PORT%"],
+      "autoPort": true
+    },
+    {
+      "name": "ucl-dev",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d C:\\Users\\Kawi2\\upper-cumberland-land-clearing&& set PATH=C:\\Program Files\\nodejs;%PATH%&& npm run dev -- --port %PORT%"],
+      "autoPort": true
+    },
+    {
+      "name": "septic-dev",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d C:\\Users\\Kawi2\\cumberlandseptichub&& set PATH=C:\\Program Files\\nodejs;%PATH%&& npm run dev -- --port %PORT%"],
+      "autoPort": true
+    },
+    {
+      "name": "septic-pages",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d C:\\Users\\Kawi2\\cumberlandseptichub&& set PATH=C:\\Program Files\\nodejs;%PATH%&& npx wrangler pages dev dist --port %PORT%"],
+      "autoPort": true
+    },
+    {
+      "name": "wellpump-dev",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d C:\\Users\\Kawi2\\uppercumberlandwellpump&& set PATH=C:\\Program Files\\nodejs;%PATH%&& npm run dev -- --port %PORT%"],
+      "autoPort": true
+    },
+    {
+      "name": "ucl-pages",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d C:\\Users\\Kawi2\\upper-cumberland-land-clearing&& set PATH=C:\\Program Files\\nodejs;%PATH%&& npx wrangler pages dev dist --port %PORT%"],
+      "autoPort": true
     }
   ]
 }

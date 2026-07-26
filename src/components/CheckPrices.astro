@@ -27,15 +27,31 @@ const {
     ? `Compare dates and cabin classes for the ${product}.`
     : 'Compare dates, seating classes and seasonal offers.',
 } = Astro.props;
+
+// Internal links (e.g. a quote-request page) stay in the same tab and skip
+// the partner-site fine print; external affiliate links open in a new tab.
+const isExternal = /^https?:\/\//.test(href);
 ---
 
 <aside class="check-prices">
   <p class="check-prices-heading">{heading}</p>
   <p class="check-prices-note">{note}</p>
-  <a class="btn btn-gold" href={href} target="_blank" rel="sponsored nofollow noopener">
-    {label} &rarr;
-  </a>
+  {
+    isExternal ? (
+      <a class="btn btn-gold" href={href} target="_blank" rel="sponsored nofollow noopener">
+        {label} &rarr;
+      </a>
+    ) : (
+      <a class="btn btn-gold" href={href}>
+        {label} &rarr;
+      </a>
+    )
+  }
   <span class="check-prices-fineprint">
-    Opens our partner’s booking site in a new tab. We may earn a commission at no extra cost to you.
+    {
+      isExternal
+        ? 'Opens our partner’s booking site in a new tab. We may earn a commission at no extra cost to you.'
+        : 'Takes about two minutes. No cost, no obligation.'
+    }
   </span>
 </aside>

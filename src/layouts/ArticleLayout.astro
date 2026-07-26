@@ -11,7 +11,8 @@ interface Props {
 }
 
 const { article, headings } = Astro.props;
-const { title, description, category, heroImage, heroAlt, date, updatedDate, author } = article.data;
+const { title, description, category, heroImage, heroAlt, date, updatedDate, author, metaTitle, metaDescription } =
+  article.data;
 
 const categoryInfo = getCategory(category);
 const canonical = new URL(`/${category}/${article.id}/`, SITE.url).href;
@@ -57,7 +58,13 @@ const schema = [
 ];
 ---
 
-<Base title={`${title} | ${SITE.name}`} description={description} ogImage={ogImage} ogType="article" schema={schema}>
+<Base
+  title={metaTitle ?? `${title} | ${SITE.name}`}
+  description={metaDescription ?? description}
+  ogImage={ogImage}
+  ogType="article"
+  schema={schema}
+>
   <div class="article-hero">
     <div class="container-narrow article-hero-inner">
       <span class="kicker" style="color:var(--gold-300);">

@@ -6,6 +6,8 @@ const articles = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    metaTitle: z.string().optional(),
+    metaDescription: z.string().optional(),
     category: z.enum(['north-america', 'europe', 'luxury-trains']),
     heroImage: z.string(),
     heroAlt: z.string().default(''),
